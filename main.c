@@ -55,11 +55,11 @@ int main(int argc, char **argv) {
     THROW(argc < 2, "ERRO: Argumentos insuficientes");
     if (teve_erro)
         return ERROR;
-    char *op = argv[1];
+    const char *op = argv[1];
     /* printf("%s\n", op); */
     cn_main__parse_matriz(&mtx, argc - 2, argv + 2);
     if (!strncmp(op, "cholesky", 1)) {
-        char *calc_res = cn_cholesky__calc(&mtx, &res);
+        const char *calc_res = cn_cholesky__calc(&mtx, &res);
         THROW(calc_res, "Erro ao calcular cholesky:\n\t Critérios podem não ter sido satisfeitos: %s\n", calc_res);
         if (!teve_erro)
             cn_matriz__prettyprint(&res);
@@ -69,8 +69,8 @@ int main(int argc, char **argv) {
     if (!strncmp(op, "lu", 1)) {
         struct cn_matriz l;
         struct cn_matriz u;
-        char *res = cn_lu__calc(&mtx, &l, &u);
-        THROW(res, "Erro ao calcular LU:\n\t Critérios podem não ter sido satisfeitos: %s\n", res);
+        const char *lu_res = cn_lu__calc(&mtx, &l, &u);
+        THROW(lu_res, "Erro ao calcular LU:\n\t Critérios podem não ter sido satisfeitos: %s\n", lu_res);
         if (!teve_erro) {
             printf("L:\n");
             cn_matriz__prettyprint(&l);

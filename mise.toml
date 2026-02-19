@@ -1,0 +1,15 @@
+[tools]
+shellcheck = "0.11.0"
+shfmt = "3.12.0"
+
+[tasks]
+"lint:cppcheck" = "cppcheck --enable=all --suppress=missingIncludeSystem --inline-suppr --error-exitcode=1 ."
+"lint:shellcheck" = "shellcheck build.sh"
+"lint" = { depends = ["lint:*"] }
+"fmt:clang-format" = "find . -name '*.c' -o -name '*.h' | xargs clang-format -i"
+"fmt:shfmt" = "shfmt -w build.sh"
+"fmt" = { depends = ["fmt:*"] }
+"test" = "./build.sh test"
+"install" = "echo 'Dependencies installed via mise tools'"
+"codegen" = "echo 'No codegen needed'"
+"ci" = { depends = ["lint", "test"] }

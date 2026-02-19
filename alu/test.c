@@ -1,6 +1,7 @@
 #ifndef CN_ALU_TEST
 #define CN_ALU_TEST
 #include <assert.h>
+
 #include "../matriz/ops.c"
 #include "./ops.c"
 
@@ -32,7 +33,7 @@ void test_decomposicao() {
     cn_matriz__set(&a, 2, 0, 1);
     cn_matriz__set(&a, 2, 1, 0);
     cn_matriz__set(&a, 2, 2, 3);
-    /*assert(*/cn_lu__calc(&a, &l, &u)/* == SUCESS);*/;
+    /*assert(*/ cn_lu__calc(&a, &l, &u) /* == SUCESS);*/;
     cn_matriz__prettyprint(&a);
     cn_matriz__prettyprint(&l);
     cn_matriz__prettyprint(&u);
